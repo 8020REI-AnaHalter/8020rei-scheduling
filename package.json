@@ -1,0 +1,9 @@
+{
+  "name": "8020rei-scheduling",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "googleapis": "^140.0.0",
+    "@supabase/supabase-js": "^2.39.0"
+  }
+}

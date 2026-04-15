@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Schedule Interview | 8020REI</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f4f6f9;min-height:100vh}
+  a{color:#1a8cff;text-decoration:none}
+  input,select{width:100%;padding:10px 12px;border:1px solid #dde3ec;border-radius:8px;font-size:14px;font-family:inherit;background:#fff;color:#111;outline:none;transition:border 0.2s}
+  input:focus,select:focus{border-color:#1a8cff}
+  .header{background:#0d1b2e;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo-text{color:#fff;font-weight:800;font-size:18px;letter-spacing:-0.5px}
+  .hero{background:#112240;border-bottom:3px solid #1a8cff;padding:24px}
+  .hero h1{color:#fff;font-size:20px;font-weight:700}
+  .hero p{color:#8899aa;font-size:14px;margin-top:6px}
+  .progress-bar{background:#fff;border-bottom:1px solid #eee;padding:12px 24px}
+  .bars{display:flex;gap:6px;margin-bottom:6px}
+  .bar{flex:1;height:3px;border-radius:2px;background:#e5e5e5}
+  .bar.active{background:#1a8cff;opacity:0.6}
+  .bar.done{background:#1a8cff}
+  .step-label{font-size:12px;color:#888}
+  .content{max-width:560px;margin:0 auto;padding:24px 16px}
+  .section-title{font-size:15px;font-weight:600;color:#0d1b2e;margin-bottom:12px}
+  .date-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:24px}
+  .date-btn{padding:10px 4px;border-radius:8px;border:1px solid #e0e6ef;background:#fff;cursor:pointer;text-align:center;transition:all 0.15s}
+  .date-btn:hover:not(.disabled){border-color:#1a8cff}
+  .date-btn.selected{border:2px solid #1a8cff;background:#1a8cff}
+  .date-btn.disabled{opacity:0.4;cursor:default;background:#f5f7fa}
+  .date-day,.date-mon{font-size:11px;color:#888}
+  .date-num{font-size:16px;font-weight:600;color:#0d1b2e}
+  .date-btn.selected .date-day,.date-btn.selected .date-num,.date-btn.selected .date-mon{color:#fff}
+  .time-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .time-btn{padding:10px 0;border-radius:8px;border:1px solid #e0e6ef;background:#fff;cursor:pointer;font-size:14px;color:#0d1b2e;transition:all 0.15s;text-align:center}
+  .time-btn:hover{border-color:#1a8cff}
+  .time-btn.selected{border:2px solid #1a8cff;background:#1a8cff;color:#fff;font-weight:600}
+  .btn-primary{width:100%;padding:13px;border-radius:8px;border:none;background:#1a8cff;color:#fff;font-size:15px;font-weight:600;cursor:pointer;margin-top:20px}
+  .btn-primary:disabled{background:#e5e5e5;color:#aaa;cursor:default}
+  .btn-back{padding:12px 20px;border-radius:8px;border:1px solid #e0e6ef;background:#fff;cursor:pointer;font-size:14px;color:#555}
+  .btn-row{display:flex;gap:8px}
+  .form-group{margin-bottom:14px}
+  .form-group label{display:block;font-size:13px;color:#555;margin-bottom:4px}
+  .phone-row{display:flex;gap:8px}
+  .phone-row select{width:170px;flex-shrink:0}
+  .summary-card{background:#fff;border:1px solid #e0e6ef;border-radius:12px;padding:16px 20px;margin-bottom:16px}
+  .summary-row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f0f0f0;font-size:14px}
+  .summary-row:last-child{border-bottom:none}
+  .summary-row .lbl{color:#888}
+  .summary-row .val{color:#0d1b2e;font-weight:500;text-align:right;max-width:60%}
+  .note{font-size:12px;color:#aaa;margin-bottom:16px;line-height:1.6}
+  .error{color:#e53e3e;font-size:13px;margin-top:8px}
+  .success-wrap{text-align:center;padding-top:1rem}
+  .success-icon{width:56px;height:56px;border-radius:50%;background:#1a8cff;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:24px;color:#fff}
+  .spinner{display:inline-block;width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:spin 0.7s linear infinite;vertical-align:middle;margin-right:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .footer{margin-top:40px;background:#0d1b2e;border-top:3px solid #1a8cff;padding:20px 24px;text-align:center}
+  .footer-logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;margin-bottom:6px}
+  .footer-logo span{color:#fff;font-weight:800;font-size:14px}
+  .footer p{font-size:12px;color:#445566}
+  @media(max-width:480px){.date-grid{grid-template-columns:repeat(4,1fr)}.time-grid{grid-template-columns:repeat(3,1fr)}.two-col{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <a href="https://8020rei.com/" target="_blank" class="logo">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="#1a8cff" stroke-width="3" fill="none"/><path d="M16 3 A13 13 0 0 1 29 16" stroke="#00d4aa" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="16" cy="16" r="5" fill="#1a8cff"/></svg>
+    <span class="logo-text">8020REI</span>
+  </a>
+  <span style="font-size:13px;color:#8899aa">Careers at <a href="https://8020rei.com/" target="_blank">8020REI</a></span>
+</div>
+
+<div class="hero">
+  <h1>Schedule your interview</h1>
+  <p>with Ana Cristina Halter &middot; 60 min &middot; Zoom</p>
+</div>
+
+<div class="progress-bar" id="progressBar">
+  <div class="bars"><div class="bar" id="b1"></div><div class="bar" id="b2"></div><div class="bar" id="b3"></div></div>
+  <div class="step-label" id="stepLabel"></div>
+</div>
+
+<div class="content">
+  <div id="s1"></div>
+  <div id="s2" style="display:none"></div>
+  <div id="s3" style="display:none"></div>
+  <div id="s4" style="display:none"></div>
+</div>
+
+<div class="footer">
+  <a href="https://8020rei.com/" target="_blank" class="footer-logo">
+    <svg width="22" height="22" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="#1a8cff" stroke-width="3" fill="none"/><path d="M16 3 A13 13 0 0 1 29 16" stroke="#00d4aa" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="16" cy="16" r="5" fill="#1a8cff"/></svg>
+    <span>8020REI</span>
+  </a>
+  <p>Exclusive Seller Data for Real Estate Investors</p>
+</div>
+
+<script>
+const DAYS=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const DIAL_CODES=[{code:"+1",label:"🇺🇸 +1 US/CA"},{code:"+57",label:"🇨🇴 +57 Colombia"},{code:"+52",label:"🇲🇽 +52 Mexico"},{code:"+54",label:"🇦🇷 +54 Argentina"},{code:"+56",label:"🇨🇱 +56 Chile"},{code:"+51",label:"🇵🇪 +51 Peru"},{code:"+58",label:"🇻🇪 +58 Venezuela"},{code:"+34",label:"🇪🇸 +34 Spain"},{code:"+44",label:"🇬🇧 +44 UK"},{code:"+55",label:"🇧🇷 +55 Brazil"}];
+const DURATION=60,BUFFER=15;
+
+const BUSY=[
+  {date:"2026-04-09",start:"09:00",end:"09:45"},{date:"2026-04-09",start:"11:00",end:"11:15"},
+  {date:"2026-04-09",start:"12:30",end:"13:30"},{date:"2026-04-09",start:"14:00",end:"14:45"},
+  {date:"2026-04-10",start:"09:00",end:"09:45"},{date:"2026-04-10",start:"11:00",end:"11:45"},
+  {date:"2026-04-10",start:"12:30",end:"13:30"},{date:"2026-04-10",start:"13:30",end:"14:15"},
+  {date:"2026-04-13",start:"11:01",end:"11:21"},{date:"2026-04-13",start:"12:30",end:"13:30"},
+  {date:"2026-04-14",start:"11:00",end:"11:30"},{date:"2026-04-14",start:"11:30",end:"11:45"},
+  {date:"2026-04-14",start:"12:30",end:"13:30"},{date:"2026-04-14",start:"15:30",end:"16:00"},
+  {date:"2026-04-15",start:"09:00",end:"09:30"},{date:"2026-04-15",start:"11:00",end:"11:15"},
+  {date:"2026-04-15",start:"12:30",end:"13:30"},{date:"2026-04-16",start:"11:00",end:"11:15"},
+  {date:"2026-04-16",start:"12:30",end:"13:30"},{date:"2026-04-17",start:"11:01",end:"11:31"},
+  {date:"2026-04-17",start:"12:30",end:"13:30"},{date:"2026-04-20",start:"11:01",end:"11:21"},
+  {date:"2026-04-20",start:"12:30",end:"13:30"},{date:"2026-04-21",start:"11:00",end:"11:30"},
+  {date:"2026-04-21",start:"12:30",end:"13:30"},{date:"2026-04-22",start:"09:00",end:"09:15"},
+  {date:"2026-04-22",start:"11:00",end:"11:15"},{date:"2026-04-22",start:"12:30",end:"13:30"},
+  {date:"2026-04-23",start:"11:00",end:"11:15"},{date:"2026-04-23",start:"12:30",end:"13:30"},
+];
+
+let st={step:1,selDate:null,selSlot:null,form:{first:"",last:"",email:"",dialCode:"+1",phone:""}};
+
+function toMin(t){const[h,m]=t.split(":").map(Number);return h*60+m;}
+function dateStr(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+function fmtDate(d){return d?`${DAYS[d.getDay()]}, ${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`:""}
+
+function isAvailable(ds,slot){
+  const s=toMin(slot),e=s+DURATION;
+  return!BUSY.filter(b=>b.date===ds).some(b=>{const bs=toMin(b.start)-BUFFER,be=toMin(b.end)+BUFFER;return s<be&&e>bs;});
+}
+
+function getSlots(ds){
+  const all=[];
+  for(let h=8;h<17;h++){all.push(`${String(h).padStart(2,"0")}:00`);all.push(`${String(h).padStart(2,"0")}:30`);}
+  return all.filter(t=>{const m=toMin(t);if(m<toMin("08:30")||m>toMin("16:00"))return false;if(m>=toMin("12:00")&&m<toMin("13:30"))return false;return isAvailable(ds,t);});
+}
+
+function getNext14Days(){
+  const days=[],today=new Date();today.setHours(0,0,0,0);
+  for(let i=1;i<=14;i++){const d=new Date(today);d.setDate(today.getDate()+i);if(d.getDay()!==0&&d.getDay()!==6)days.push(d);}
+  return days;
+}
+
+function updateProgress(){
+  const s=st.step;
+  [1,2,3].forEach(i=>{const b=document.getElementById(`b${i}`);b.className="bar"+(i<s?" done":i===s?" active":"");});
+  const labels=["","Step 1 of 3 - Select date and time","Step 2 of 3 - Your information","Step 3 of 3 - Confirm",""];
+  document.getElementById("stepLabel").textContent=labels[s]||"";
+  document.getElementById("progressBar").style.display=s===4?"none":"block";
+}
+
+function showStep(n){[1,2,3,4].forEach(i=>document.getElementById(`s${i}`).style.display=i===n?"block":"none");st.step=n;updateProgress();}
+
+function renderS1(){
+  const days=getNext14Days();
+  let h=`<p class="section-title">Select a date</p><div class="date-grid">`;
+  days.forEach((d,i)=>{
+    const ds=dateStr(d),has=getSlots(ds).length>0,sel=st.selDate&&dateStr(st.selDate)===ds;
+    h+=`<button class="date-btn${sel?" selected":""}${!has?" disabled":""}" onclick="pickDate(${i})"><div class="date-day">${DAYS[d.getDay()]}</div><div class="date-num">${d.getDate()}</div><div class="date-mon">${MONTHS[d.getMonth()].slice(0,3)}</div></button>`;
+  });
+  h+=`</div>`;
+  if(st.selDate){
+    const slots=getSlots(dateStr(st.selDate));
+    h+=`<p class="section-title">Available times - ${fmtDate(st.selDate)}</p>`;
+    if(!slots.length)h+=`<p style="color:#888;font-size:14px">No available times on this day.</p>`;
+    else{h+=`<div class="time-grid">`;slots.forEach(s=>{h+=`<button class="time-btn${st.selSlot===s?" selected":""}" onclick="pickSlot('${s}')">${s}</button>`;});h+=`</div>`;}
+  }
+  h+=`<button class="btn-primary" onclick="goS2()" ${!st.selDate||!st.selSlot?"disabled":""}>Continue</button>`;
+  document.getElementById("s1").innerHTML=h;
+  window._days=days;
+}
+
+function pickDate(i){st.selDate=window._days[i];st.selSlot=null;renderS1();}
+function pickSlot(s){st.selSlot=s;renderS1();}
+function goS2(){if(st.selDate&&st.selSlot){showStep(2);renderS2();}}
+
+function renderS2(){
+  const f=st.form;
+  const dialOpts=DIAL_CODES.map(c=>`<option value="${c.code}"${c.code===f.dialCode?" selected":""}>${c.label}</option>`).join("");
+  document.getElementById("s2").innerHTML=`
+    <p class="section-title">Your contact information</p>
+    <div class="two-col">
+      <div class="form-group"><label>First name</label><input id="fi" value="${f.first}" placeholder="e.g. Maria"/></div>
+      <div class="form-group"><label>Last name</label><input id="la" value="${f.last}" placeholder="e.g. Garcia"/></div>
+    </div>
+    <div class="form-group"><label>Email address</label><input id="em" type="email" value="${f.email}" placeholder="you@email.com"/></div>
+    <div class="form-group"><label>Phone number</label>
+      <div class="phone-row"><select id="di">${dialOpts}</select><input id="ph" type="tel" value="${f.phone}" placeholder="300 000 0000"/></div>
+    </div>
+    <div id="err2" class="error"></div>
+    <div class="btn-row" style="margin-top:20px">
+      <button class="btn-back" onclick="showStep(1);renderS1()">Back</button>
+      <button class="btn-primary" style="margin-top:0;flex:1" onclick="goS3()">Continue</button>
+    </div>`;
+}
+
+function goS3(){
+  const first=document.getElementById("fi").value.trim(),last=document.getElementById("la").value.trim();
+  const email=document.getElementById("em").value.trim(),dial=document.getElementById("di").value,phone=document.getElementById("ph").value.trim();
+  if(!first||!last||!email||!phone){document.getElementById("err2").textContent="Please fill in all fields.";return;}
+  st.form={first,last,email,dialCode:dial,phone};showStep(3);renderS3();
+}
+
+function renderS3(){
+  const f=st.form;
+  const rows=[["Name",`${f.first} ${f.last}`],["Email",f.email],["Phone",`${f.dialCode} ${f.phone}`],["Date",fmtDate(st.selDate)],["Time",`${st.selSlot} Colombia Time`],["Duration","60 minutes"],["Interviewer","Ana Cristina Halter"],["Platform","Zoom"]];
+  let h=`<p class="section-title">Confirm your interview</p><div class="summary-card">`;
+  rows.forEach(([l,v])=>h+=`<div class="summary-row"><span class="lbl">${l}</span><span class="val">${v}</span></div>`);
+  h+=`</div><p class="note">By confirming, a calendar event will be created and you will receive a confirmation email with your Zoom link.</p>
+  <div id="err3" class="error"></div>
+  <div class="btn-row">
+    <button class="btn-back" onclick="showStep(2);renderS2()">Back</button>
+    <button class="btn-primary" style="margin-top:0;flex:1" id="cbtn" onclick="doConfirm()">Confirm interview</button>
+  </div>`;
+  document.getElementById("s3").innerHTML=h;
+}
+
+async function doConfirm(){
+  const btn=document.getElementById("cbtn");
+  btn.disabled=true;btn.innerHTML=`<span class="spinner"></span>Confirming...`;
+  document.getElementById("err3").textContent="";
+  const f=st.form;
+  try{
+    const res=await fetch("/api/book",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({first:f.first,last:f.last,email:f.email,dialCode:f.dialCode,phone:f.phone,date:dateStr(st.selDate),slot:st.selSlot})});
+    const data=await res.json();
+    if(!res.ok)throw new Error(data.error||"Booking failed");
+    showStep(4);
+    document.getElementById("s4").innerHTML=`
+      <div class="success-wrap">
+        <div class="success-icon">✓</div>
+        <p style="font-size:20px;font-weight:700;color:#0d1b2e;margin-bottom:6px">Interview confirmed!</p>
+        <p style="font-size:14px;color:#888;margin-bottom:24px">Check your email for all the details and your Zoom link.</p>
+        <div class="summary-card" style="text-align:left">
+          <div class="summary-row"><span class="lbl">Name</span><span class="val">${f.first} ${f.last}</span></div>
+          <div class="summary-row"><span class="lbl">Date</span><span class="val">${fmtDate(st.selDate)}</span></div>
+          <div class="summary-row"><span class="lbl">Time</span><span class="val">${st.selSlot} COT</span></div>
+          <div class="summary-row"><span class="lbl">Zoom</span><span class="val" style="word-break:break-all">https://us02web.zoom.us/j/9086520750</span></div>
+        </div>
+        <p style="font-size:13px;color:#aaa;margin-top:16px">Questions? Email <a href="mailto:anacristina@8020rei.com">anacristina@8020rei.com</a></p>
+        <a href="https://8020rei.com/" target="_blank" style="display:inline-block;margin-top:12px;font-size:13px;color:#1a8cff;font-weight:500">Learn more about 8020REI</a>
+      </div>`;
+  }catch(e){
+    document.getElementById("err3").textContent=e.message||"Something went wrong. Please try again.";
+    btn.disabled=false;btn.textContent="Confirm interview";
+  }
+}
+
+renderS1();showStep(1);
+</script>
+</body>
+</html>
